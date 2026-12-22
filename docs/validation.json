@@ -1,0 +1,70 @@
+{
+  "scope": "Training and tool implementation release",
+  "core_source_comparison": [
+    {
+      "file": "rl/9b/verl_igpo/verl/trainer/ppo/igpo_ig.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/9b/verl_igpo/verl/trainer/ppo/core_algos.py",
+      "identical_executable_ast": true
+    },
+    {
+      "file": "rl/9b/verl_igpo/verl/tools/cross_video_tools.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/9b/verl_igpo/verl/experimental/agent_loop/xv_tool_agent_loop.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/9b/verl_igpo/verl/workers/rollout/sglang_rollout/async_sglang_server.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/35b/verl_igpo/verl/trainer/ppo/igpo_ig.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/35b/verl_igpo/verl/trainer/ppo/core_algos.py",
+      "identical_executable_ast": true
+    },
+    {
+      "file": "rl/35b/verl_igpo/verl/tools/cross_video_tools.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/35b/verl_igpo/verl/experimental/agent_loop/xv_tool_agent_loop.py",
+      "identical_bytes": true
+    },
+    {
+      "file": "rl/35b/verl_igpo/verl/workers/rollout/sglang_rollout/async_sglang_server.py",
+      "identical_bytes": true
+    }
+  ],
+  "data_equivalence": {
+    "sft_rows_equal_except_paths": 2668,
+    "rl_train_rows_equal_except_paths": 2936,
+    "rl_val_rows_equal_except_paths": 64,
+    "parquet_schemas_equal": true
+  },
+  "training_media": {
+    "sft": 2668,
+    "rl_train": 2936,
+    "rl_val": 64,
+    "referenced_training_frames": 747227,
+    "complete": true
+  },
+  "sampled_frame_integrity": {
+    "random_training_frames": 128,
+    "sha256_matches": true,
+    "seed": 42
+  },
+  "tests": {
+    "9b_core_passed": 2,
+    "35b_core_passed": 2,
+    "launcher_test_passed": 1,
+    "launcher_subtests_passed": 2
+  },
+  "gpu_training_rerun": false
+}

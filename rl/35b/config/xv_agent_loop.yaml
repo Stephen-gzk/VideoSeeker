@@ -1,0 +1,8 @@
+# Custom agent loop registry for cross-video tool RL.
+#
+# Usage:
+#   actor_rollout_ref.rollout.agent.agent_loop_config_path=".../xv_rl/config/xv_agent_loop.yaml"
+#   (dataset rows carry agent_name = "xv_tool_agent")
+
+- name: xv_tool_agent
+  _target_: verl.experimental.agent_loop.xv_tool_agent_loop.XVToolAgentLoop

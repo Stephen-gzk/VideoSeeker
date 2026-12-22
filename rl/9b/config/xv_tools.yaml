@@ -1,0 +1,104 @@
+# Cross-Video three-tool configuration (choose_frames / compare / note).
+#
+# Tool implementations: verl_latest/verl/tools/cross_video_tools.py
+# Semantics and message formats are byte-identical to the SFT trajectory env
+# (cross-video/xv_traj_gen/xv_env.py): per-tool budget of 5 successful calls,
+# choose_frames <= 8 frames, compare <= 8 frames per side interleaved A,B,A,B.
+#
+# NOTE: these schemas are used only for tool dispatch. They are NOT injected
+# into the chat template (XVToolAgentLoop passes tools=None): the SFT system
+# prompt already embeds the schemas as literal text.
+#
+# Usage:
+#   actor_rollout_ref.rollout.multi_turn.tool_config_path=".../xv_rl/config/xv_tools.yaml"
+
+tools:
+  - class_name: verl.tools.cross_video_tools.CrossVideoChooseFramesTool
+    config:
+      type: native
+      max_calls_per_tool: 5
+      max_frames: 8
+      frame_filename_template: "f_{:06d}.jpg"
+      max_pixels: 65536   # ~64 image tokens/frame, matches SFT IMAGE_MAX_TOKEN_NUM=64
+      min_pixels: 4096
+    tool_schema:
+      type: function
+      function:
+        name: choose_frames
+        description: "Inspect a segment of ONE video more closely. Returns up to 8 uniformly sampled frames from the interval [start_frame, end_frame] of the chosen video. If the interval is wider than 8 frames, frames are subsampled — use a narrow interval (width <= 8) to see every consecutive frame."
+        parameters:
+          type: object
+          properties:
+            video_index:
+              type: integer
+              description: "Which video to inspect (1-based)."
+            start_frame:
+              type: integer
+              description: "Interval start frame number (1-based, inclusive)."
+            end_frame:
+              type: integer
+              description: "Interval end frame number (inclusive)."
+          required:
+            - video_index
+            - start_frame
+            - end_frame
+
+  - class_name: verl.tools.cross_video_tools.CrossVideoCompareTool
+    config:
+      type: native
+      max_calls_per_tool: 5
+      max_per_side: 8
+      frame_filename_template: "f_{:06d}.jpg"
+      max_pixels: 65536
+      min_pixels: 4096
+    tool_schema:
+      type: function
+      function:
+        name: compare
+        description: "Compare two segments, typically from TWO DIFFERENT videos, side by side. Returns up to 8 frames from each segment, interleaved in temporal order (A,B,A,B,...) so you can align them step by step. Use this for cross-video verification: is it the same object/person/place, do two segments show the same step, does the end of one segment continue into the start of another."
+        parameters:
+          type: object
+          properties:
+            video_a:
+              type: integer
+              description: "Video number of segment A."
+            start_a:
+              type: integer
+              description: "Segment A start frame."
+            end_a:
+              type: integer
+              description: "Segment A end frame."
+            video_b:
+              type: integer
+              description: "Video number of segment B."
+            start_b:
+              type: integer
+              description: "Segment B start frame."
+            end_b:
+              type: integer
+              description: "Segment B end frame."
+          required:
+            - video_a
+            - start_a
+            - end_a
+            - video_b
+            - start_b
+            - end_b
+
+  - class_name: verl.tools.cross_video_tools.CrossVideoNoteTool
+    config:
+      type: native
+      max_calls_per_tool: 5
+    tool_schema:
+      type: function
+      function:
+        name: note
+        description: "Record a discovery THE MOMENT you make it. Call note immediately after a tool response reveals question-relevant evidence (it supports or eliminates an option, pins a step boundary, identifies an entity, or establishes a cross-video correspondence). One discovery = one note: which video, which frame(s), what you saw, and what it implies for the question. The notebook is echoed back and stays in your context like sticky notes - later reasoning should build on it. Do NOT hoard observations for a final summary; record as you go."
+        parameters:
+          type: object
+          properties:
+            content:
+              type: string
+              description: "One discovery with Video/Frame citation and its implication, e.g., 'V2@F40-F48: chef rolls gimbap on bamboo mat => matches the queried step' or 'XV: V1@F221 rolling == V2@F180-F205 (same tool, same action)'."
+          required:
+            - content

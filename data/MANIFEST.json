@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "training_rows": {
+    "sft": 2668,
+    "rl_train": 2936,
+    "rl_val": 64
+  },
+  "media": {
+    "training": {
+      "files": 747227,
+      "bytes": 22719760909
+    }
+  },
+  "annotation_files": [
+    {
+      "path": "data/sft/train.jsonl",
+      "bytes": 51778455,
+      "sha256": "96487551c6c08c8f1f361faece636f146b0024d7a8a80343e8bcc8b3f2a268d2"
+    },
+    {
+      "path": "data/rl/smoke.parquet",
+      "bytes": 51726,
+      "sha256": "f7edb4a89daa37b16f8db6f85d9a125a35127890aa6818f49c7611996b581fce"
+    },
+    {
+      "path": "data/rl/smoke_val.parquet",
+      "bytes": 30184,
+      "sha256": "2c47d33415512ece163f678fce6257bce276a1ba5e07d92bb47ffbe09860e96a"
+    },
+    {
+      "path": "data/rl/train.parquet",
+      "bytes": 6193636,
+      "sha256": "ad0c0b56e695524dd2bf6ac5376a85993e388db48184b4c8722544832feb8631"
+    },
+    {
+      "path": "data/rl/val.parquet",
+      "bytes": 114088,
+      "sha256": "6222eb6e198bd9549196b9d19c3d1aa241507bd85b39588454e0db27438c69bf"
+    }
+  ],
+  "paths": "All training data references are relative to the repository root."
+}
